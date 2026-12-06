@@ -72,9 +72,10 @@
         <label>Υπηρεσία<input id="self_department"></label>
         <label>Ημερομηνία έκδοσης<input id="self_issue_date" type="date" lang="el"></label>
       </div>
-      <label class="photo-picker">Προσωπική φωτογραφία
-        <input type="file" id="selfPhoto" accept="image/*" capture="user">
+      <label class="photo-picker">Ψηφιακή φωτογραφία από φωτογράφο (JPG / JPEG / PNG)
+        <input type="file" id="selfPhoto" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
       </label>
+      <p class="photo-help" style="color:var(--muted);font-size:12px;margin:4px 0 8px;">Επίλεξε το ψηφιακό αρχείο που σου έδωσε ο φωτογράφος. Η φωτογραφία παραμένει στη συσκευή σου και δεν αποστέλλεται σε διακομιστή.</p>
       <div id="selfPhotoPreview" class="photo-preview" aria-live="polite">Δεν έχει επιλεγεί φωτογραφία.</div>
       <button id="btnGenerateSelf" type="button">Δημιουργία δικής μου ταυτότητας</button>
       <div id="selfResults" class="preview"></div>
@@ -172,16 +173,37 @@ document.getElementById('modeOffice').addEventListener('click', () => setMode('o
   const preview = document.getElementById('selfPhotoPreview');
   selfPhotoData = '';
   if (!file) { preview.textContent = 'Δεν έχει επιλεγεί φωτογραφία.'; return; }
-  if (!file.type.startsWith('image/')) { preview.textContent = 'Επίλεξε αρχείο εικόνας.'; e.target.value=''; return; }
+  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (!allowed.includes(file.type) && !['jpg','jpeg','png','webp'].includes(ext)) {
+    preview.textContent = 'Μη υποστηριζόμενη μορφή. Επίλεξε JPG, JPEG, PNG ή WEBP.';
+    e.target.value = ''; return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    preview.textContent = 'Το αρχείο είναι μεγαλύτερο από 15 MB. Ζήτησε από τον φωτογράφο μικρότερο ψηφιακό αρχείο.';
+    e.target.value = ''; return;
+  }
   const reader = new FileReader();
   reader.onload = () => {
     selfPhotoData = reader.result;
-    preview.innerHTML = 'Επιλεγμένη φωτογραφία:';
     const img = document.createElement('img');
     img.src = selfPhotoData;
-    img.alt = 'Προεπισκόπηση προσωπικής φωτογραφίας';
-    preview.appendChild(img);
+    img.alt = 'Προεπισκόπηση ψηφιακής φωτογραφίας';
+    img.onload = () => {
+      preview.replaceChildren();
+      const heading = document.createElement('strong');
+      heading.textContent = 'Επιλεγμένη φωτογραφία';
+      const details = document.createElement('div');
+      details.textContent = `${file.name} · ${img.naturalWidth} × ${img.naturalHeight} px · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+      preview.append(heading, details, img);
+    };
+    img.onerror = () => {
+      selfPhotoData = '';
+      preview.textContent = 'Δεν ήταν δυνατή η ανάγνωση της φωτογραφίας. Δοκίμασε ξανά με JPG ή PNG.';
+      e.target.value = '';
+    };
   };
+  reader.onerror = () => { preview.textContent = 'Σφάλμα ανάγνωσης αρχείου.'; selfPhotoData = ''; };
   reader.readAsDataURL(file);
 });
 
