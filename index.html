@@ -38,7 +38,7 @@
 </style>
 </head>
 <body>
-  <h1>Δημιουργία Ταυτοτήτων Εξωτερικού Φρουρού <span style="color:red;font-size:14px;">(Web V2.4)</span></h1>
+  <h1>Δημιουργία Ταυτοτήτων Εξωτερικού Φρουρού <span style="color:red;font-size:14px;">(Web V2.8)</span></h1>
   <div class="card" id="modeChooser">
     <h3>Επιλογή τρόπου λειτουργίας</h3>
     <button type="button" id="modeSelf" aria-pressed="true">Ατομική έκδοση υπαλλήλου</button>
@@ -62,7 +62,19 @@
           </select>
         </label>
         <label>Αριθμός Μητρώου<input id="self_reg_number"></label>
-        <label>Ομάδα αίματος<input id="self_blood_type"></label>
+        <label>Ομάδα αίματος
+          <select id="self_blood_type">
+            <option value="">Επίλεξε ομάδα αίματος</option>
+            <option value="A+">A+</option>
+            <option value="A-">A−</option>
+            <option value="B+">B+</option>
+            <option value="B-">B−</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB−</option>
+            <option value="O+">O+</option>
+            <option value="O-">O−</option>
+          </select>
+        </label>
         <label>Επώνυμο<input id="self_surname" autocomplete="family-name" required></label>
         <label>Όνομα<input id="self_name" autocomplete="given-name" required></label>
         <label>Όνομα πατέρα<input id="self_father_name"></label>
