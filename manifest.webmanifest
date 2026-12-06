@@ -1,0 +1,11 @@
+{
+  "name": "ID Card Generator - Web",
+  "short_name": "ID Cards",
+  "lang": "el",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1a3a6e",
+  "description": "Εφαρμογή δημιουργίας και προεπισκόπησης καρτών προσωπικού"
+}
